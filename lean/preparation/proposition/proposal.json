@@ -1,0 +1,112 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $n\\ge 1$ be an integer, let $N=2^n$, and let $\\psi$ be a unit vector in $(\\mathbb C^2)^{\\otimes n}$.",
+      "id": "qubit-state-domain",
+      "lean_fragment": "∀ n : ℕ, 1 ≤ n → ∀ ψ : (Fin n → Fin 2) → ℂ,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In computational-basis coordinates, $\\sum_{x\\in\\{0,1\\}^n}|\\psi(x)|^2=1$.",
+      "id": "normalization",
+      "lean_fragment": "(∑ x, ‖ψ x‖ ^ 2 = 1) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A commuting product encoding of $\\psi$ is a family of $N$ operators $U_a=\\bigotimes_{j=1}^n U_{a,j}$, with $U_{a,j}\\in\\mathrm{U}(2)$ for $1\\le a\\le N$ and $1\\le j\\le n$",
+      "id": "complete-product-unitaries",
+      "lean_fragment": "Matrix.of fun x y => ∏ j, M j (x j) (y j)\n\n/-- A full orthonormal orbit under pairwise commuting product unitaries. -/\ndef PauwelsGuhne.IsCommutingProductEncoding {n : ℕ} (ψ : (Fin n → Fin 2) → ℂ)\n    (U : Fin (2 ^ n) → Fin n → Matrix (Fin 2) (Fin 2) ℂ) : Prop :=\n  (∀ a j, U a j ∈ Matrix.unitaryGroup (Fin 2) ℂ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Commutation applies to the full tensor-product operators.",
+      "id": "global-commutation",
+      "lean_fragment": "  (∀ a b, PauwelsGuhne.tensorOp (U a) * PauwelsGuhne.tensorOp (U b) =\n    PauwelsGuhne.tensorOp (U b) * PauwelsGuhne.tensorOp (U a))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\langle U_a\\psi,U_b\\psi\\rangle=\\delta_{ab}.",
+      "id": "orthonormal-orbit",
+      "lean_fragment": "  (∀ a b, ∑ x, star ((PauwelsGuhne.tensorOp (U a) *ᵥ ψ) x) * (PauwelsGuhne.tensorOp (U b) *ᵥ ψ) x =\n    if a = b then 1 else 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A commuting-reflection encoding satisfies the same conditions and has $U_{a,j}^\\dagger=U_{a,j}$ and $U_{a,j}^2=I_2$ for every $a,j$.",
+      "id": "local-reflections",
+      "lean_fragment": "  PauwelsGuhne.IsCommutingProductEncoding ψ U ∧\n  (∀ a j, (U a j).IsHermitian ∧ U a j * U a j = 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every $n$ and every $\\psi$ as above, does $\\psi$ admit a commuting product encoding if and only if it admits a commuting-reflection encoding?",
+      "id": "state-class-equivalence",
+      "lean_fragment": "      ((∃ U, PauwelsGuhne.IsCommutingProductEncoding ψ U) ↔\n       (∃ U, PauwelsGuhne.IsCommutingReflectionEncoding ψ U))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-58df99426049f4feea4748ff71bd2b972cd11ed9",
+  "reading": {
+    "en": {
+      "contribution": "This formulation asks whether dropping Hermiticity of the individual factors enlarges the state class when the full product encoders still commute pairwise.",
+      "credit": "Jef Pauwels and Otfried Gühne posed the classification branch in Section VI and characterized the reflection class in Theorem 6. TrureTuring issue 20897 records this equality formulation, proved by the cited TrureTuring declaration.",
+      "motivation": "The allowed local operators determine which qubit states can generate every vector of an orthonormal measurement basis through their orbit.",
+      "statement": "Let $n\\ge 1$ be an integer, let $N=2^n$, and let $\\psi$ be a unit vector in $(\\mathbb C^2)^{\\otimes n}$. A commuting product encoding of $\\psi$ is a family of $N$ operators $U_a=\\bigotimes_{j=1}^n U_{a,j}$, with $U_{a,j}\\in\\mathrm{U}(2)$ for $1\\le a\\le N$ and $1\\le j\\le n$, such that for every $a,b$,\n$$\nU_aU_b=U_bU_a,\\qquad \\langle U_a\\psi,U_b\\psi\\rangle=\\delta_{ab}.\n$$\nA commuting-reflection encoding satisfies the same conditions and has $U_{a,j}^\\dagger=U_{a,j}$ and $U_{a,j}^2=I_2$ for every $a,j$.\n\nFor every $n$ and every $\\psi$ as above, does $\\psi$ admit a commuting product encoding if and only if it admits a commuting-reflection encoding?",
+      "title": "Pauwels–Gühne question on commuting product and reflection encodings of qubit states"
+    },
+    "zh": {
+      "contribution": "本题保留完整乘积编码算符的两两交换性，询问去掉单量子比特因子的厄米条件是否会扩大可编码的状态类。",
+      "credit": "Jef Pauwels 与 Otfried Gühne 在第 VI 节提出这一分类分支，并在定理 6 刻画反射编码状态类。TrureTuring 第 20897 号议题固定了状态类等价的表述，所引固定声明证明该等价。",
+      "motivation": "全体测量基向量能否由同一量子比特态的局部酉轨道生成，取决于对局部编码算符施加的限制。",
+      "statement": "设 $n\\ge 1$ 为整数，$N=2^n$，且 $\\psi$ 是 $(\\mathbb C^2)^{\\otimes n}$ 中的单位向量。$\\psi$ 的可交换乘积编码是由 $N$ 个算符 $U_a=\\bigotimes_{j=1}^n U_{a,j}$ 组成的一族算符，其中 $1\\le a\\le N$、$1\\le j\\le n$，且 $U_{a,j}\\in\\mathrm{U}(2)$。对任意 $a,b$，要求\n$$\nU_aU_b=U_bU_a,\\qquad \\langle U_a\\psi,U_b\\psi\\rangle=\\delta_{ab}.\n$$\n可交换反射编码满足上述条件，并对每个 $a,j$ 满足 $U_{a,j}^\\dagger=U_{a,j}$ 及 $U_{a,j}^2=I_2$。\n\n对上述每个 $n$ 和每个 $\\psi$，$\\psi$ 存在可交换乘积编码是否等价于它存在可交换反射编码？",
+      "title": "Pauwels–Gühne 关于量子比特态的可交换乘积编码与反射编码问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-073410-553D-PauwelsGuhneCommutingEncodingReflectionClass",
+  "review_scope": {
+    "boundary_cases": "One qubit and identity factors are included. The complete orbit checks both diagonal and off-diagonal overlaps, and both existence clauses are about the same state.",
+    "correspondence": {
+      "conclusion": "For each state, existence of a complete commuting product encoding is equivalent to existence of a complete commuting-reflection encoding.",
+      "correspondence": "Computational-basis coordinates turn each tensor operator into a matrix of entrywise products and each orbit overlap into a conjugated finite sum. The Kronecker delta becomes an equality conditional.",
+      "definitions": "Section II, Definitions 2 and 3(ii), and Equation (2) supply the complete product-unitary orbit, pairwise global commutation and local Hermitian involutions.",
+      "hypotheses": "The domain is a normalized pure state of any positive number of qubits. There are exactly as many encoder labels as computational-basis words.",
+      "reviewer": "site-review-mIK_k3V1bz1WPlsXA3Ti6ehTM_WKNY77HbUAgOzDn8U",
+      "scope": "The frozen target is the class-equality formulation of the middle branch recorded in TrureTuring issue 20897. With Theorem 6 it yields the same graph-basis characterization for the enlarged encoder class.",
+      "source_statement": "Section VI, PDF page 14 left column asks how to characterize the states reached by commuting families when the local Hermitian restriction is removed."
+    },
+    "dependencies": "The frozen Target imports Mathlib for complex matrices, products and finite sums. The paper’s reflection characterization supplies context for the class comparison. The solution wrapper cites the fixed TrureTuring result.",
+    "domains": "Natural n with n at least one, complex amplitudes on Fin n → Fin 2, and complex two-by-two local matrices indexed by label and site.",
+    "nonvacuity": "For one qubit, use the first computational-basis unit vector and the identity and Pauli X. These give a full commuting orthonormal orbit and witness both encodability predicates.",
+    "preparer": "site-publication-58df99426049f4feea4748ff71bd2b972cd11ed9",
+    "reviewer": "site-review-mIK_k3V1bz1WPlsXA3Ti6ehTM_WKNY77HbUAgOzDn8U",
+    "source_sha256": "7374989fe3979abc612935fe4d66caab67260c752196fa27b4409d254f681bbf",
+    "target_digest": "aced1d711cd8f0b49ea2ac79f9e8c346520258ded8751fb65489d6182b5dbc9b"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Jef Pauwels",
+      "Otfried Gühne"
+    ],
+    "locator": "arXiv:2608.21185v1, §VI, p. 14, left column, commuting families with the Hermitian restriction on local factors relaxed. See §II, Definitions 2–3, pp. 3–4.",
+    "path": "README.md",
+    "prior_credit": "Theorem 6 of Pauwels and Gühne characterizes states admitting commuting-reflection encodings. The cited fixed TrureTuring declaration proves that arbitrary commuting product encoders reach exactly that same class of qubit states.",
+    "revision": "58df99426049f4feea4748ff71bd2b972cd11ed9",
+    "sha256": "7374989fe3979abc612935fe4d66caab67260c752196fa27b4409d254f681bbf"
+  },
+  "source_digest": "7374989fe3979abc612935fe4d66caab67260c752196fa27b4409d254f681bbf",
+  "sources": {
+    "README.md": {
+      "sha256": "7374989fe3979abc612935fe4d66caab67260c752196fa27b4409d254f681bbf"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\nopen Matrix\n\n/-- Matrix of a product operator in the computational basis. -/\ndef PauwelsGuhne.tensorOp {n : ℕ} (M : Fin n → Matrix (Fin 2) (Fin 2) ℂ) :\n    Matrix (Fin n → Fin 2) (Fin n → Fin 2) ℂ :=\n  Matrix.of fun x y => ∏ j, M j (x j) (y j)\n\n/-- A full orthonormal orbit under pairwise commuting product unitaries. -/\ndef PauwelsGuhne.IsCommutingProductEncoding {n : ℕ} (ψ : (Fin n → Fin 2) → ℂ)\n    (U : Fin (2 ^ n) → Fin n → Matrix (Fin 2) (Fin 2) ℂ) : Prop :=\n  (∀ a j, U a j ∈ Matrix.unitaryGroup (Fin 2) ℂ) ∧\n  (∀ a b, PauwelsGuhne.tensorOp (U a) * PauwelsGuhne.tensorOp (U b) =\n    PauwelsGuhne.tensorOp (U b) * PauwelsGuhne.tensorOp (U a)) ∧\n  (∀ a b, ∑ x, star ((PauwelsGuhne.tensorOp (U a) *ᵥ ψ) x) * (PauwelsGuhne.tensorOp (U b) *ᵥ ψ) x =\n    if a = b then 1 else 0)\n\n/-- The same encoding conditions with Hermitian involutions at every site. -/\ndef PauwelsGuhne.IsCommutingReflectionEncoding {n : ℕ} (ψ : (Fin n → Fin 2) → ℂ)\n    (U : Fin (2 ^ n) → Fin n → Matrix (Fin 2) (Fin 2) ℂ) : Prop :=\n  PauwelsGuhne.IsCommutingProductEncoding ψ U ∧\n  (∀ a j, (U a j).IsHermitian ∧ U a j * U a j = 1)\n\n/-- Equality of the two classes of encodable qubit states. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 1 ≤ n → ∀ ψ : (Fin n → Fin 2) → ℂ,\n    (∑ x, ‖ψ x‖ ^ 2 = 1) →\n      ((∃ U, PauwelsGuhne.IsCommutingProductEncoding ψ U) ↔\n       (∃ U, PauwelsGuhne.IsCommutingReflectionEncoding ψ U))\n",
+    "state": "preparing",
+    "target_digest": "aced1d711cd8f0b49ea2ac79f9e8c346520258ded8751fb65489d6182b5dbc9b"
+  },
+  "target_id": "proposition"
+}
