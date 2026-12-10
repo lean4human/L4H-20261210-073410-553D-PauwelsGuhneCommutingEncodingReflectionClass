@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "One qubit is included and gives two basis words. The positive lower bound excludes the zero-site convention.",
+      "clause": "qubit-state-domain",
+      "conclusion": "Both encoding predicates concern the very same ambient vector and qubit count in these universal quantifiers.",
+      "definitions": "A computational-basis word is a function from Fin n to Fin 2. The amplitudes on these words describe the n-fold tensor power of the two-dimensional complex space.",
+      "dependencies": "The finite function type indexes exactly the computational basis used by the product operator and its action.",
+      "hypotheses": "The bound 1 ≤ n expresses the positive qubit count. The next line imposes the unit-vector condition.",
+      "nonvacuity": "For every allowed site count a computational-basis unit vector inhabits the normalized state domain.",
+      "quantifiers": "The target ranges over every positive natural number of sites and every complex state vector on those sites.",
+      "scope_and_credit": "Section II, page 3 gives the qubit Hilbert space and dimension. The frozen target uses unit representatives of the paper’s phase-invariant pure states.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero amplitudes are allowed. The zero vector fails the sum-equals-one condition.",
+      "clause": "normalization",
+      "conclusion": "The target concerns pure states represented by normalized vectors, with each encoder acting on its chosen representative.",
+      "definitions": "Complex norm in Lean is the modulus of each amplitude. Squaring and summing gives the squared Hilbert-space norm.",
+      "dependencies": "The sum uses the finite index of the state type. The conjugated Gram expression gives the same norm condition on diagonal orbit entries.",
+      "hypotheses": "The normalization is an explicit antecedent of the equivalence and is shared by both encodability claims.",
+      "nonvacuity": "A single amplitude of magnitude one and all others zero satisfies the stated sum for each allowed n.",
+      "quantifiers": "The finite sum runs over every computational-basis word of each vector under consideration.",
+      "scope_and_credit": "The paper describes rays in Section II and uses normalized encoded vectors in Definition 2 and its Gram equation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Lean uses zero-based finite indices for the same cardinalities as the manuscript’s one-based label and site ranges.",
+      "clause": "complete-product-unitaries",
+      "conclusion": "Each full encoder acts by the resulting product unitary on the n-qubit vector used in the orbit.",
+      "definitions": "The entrywise product of one-qubit matrix entries is the computational-basis formula for the tensor product.",
+      "dependencies": "Matrix.of constructs the global matrix and Matrix.unitaryGroup supplies the local unitarity predicate.",
+      "hypotheses": "For each label and site the factor is a complex two-by-two unitary, with arbitrary dependence on the full label.",
+      "nonvacuity": "For a one-qubit computational-basis fiducial vector, identity and Pauli X are two local unitaries that meet the full encoding conditions.",
+      "quantifiers": "Fin (2 ^ n) supplies exactly one label per dimension and the unitary condition ranges over every label and site.",
+      "scope_and_credit": "Definition 2 gives the product-unitary family. Page 2 describes coordinated label dependence, which the frozen table retains.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal-label pairs satisfy commutation automatically. Distinct labels retain the full matrix equality requirement.",
+      "clause": "global-commutation",
+      "conclusion": "The predicate asserts pairwise joint commutation of the full family on the ambient Hilbert space.",
+      "definitions": "Each side is a matrix product of two n-qubit tensor operators in opposite orders.",
+      "dependencies": "The multiplication is the global Matrix product on the basis indexed by n-bit words.",
+      "hypotheses": "The local matrices enter the equation through tensorOp, so commutation is tested at the whole-operator level.",
+      "nonvacuity": "Identity and Pauli X on one qubit commute and send a computational-basis unit vector to opposite basis vectors.",
+      "quantifiers": "The equation holds for all ordered pairs in the full encoder label set, including equal labels.",
+      "scope_and_credit": "Definition 3(ii) and its following paragraph specify full-operator commutation, and the middle branch of Section VI retains it.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The diagonal requires unit norm and the off-diagonal requires zero overlap. A repeated orbit vector at distinct labels would violate this condition.",
+      "clause": "orthonormal-orbit",
+      "conclusion": "The conditional is the Kronecker delta. Together with the full dimension-sized label set it gives an orthonormal basis.",
+      "definitions": "Matrix-vector multiplication gives the orbit vectors and star conjugates the first amplitude, matching the bra in Equation (2).",
+      "dependencies": "The orbit condition uses the same tensorOp and fiducial vector as the commutation and state-domain clauses.",
+      "hypotheses": "The local unitary factors and complete label set are shared with the rest of the product encoding predicate.",
+      "nonvacuity": "Identity and Pauli X give the two standard basis vectors from the fiducial first basis vector at one site.",
+      "quantifiers": "For each pair of encoder labels, the inner product sums over all computational-basis coordinates.",
+      "scope_and_credit": "Equation (2) writes the overlap as the expectation of the first encoder’s adjoint followed by the second encoder.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The identity and negative identity are allowed local reflections, in accordance with the paragraph after Definition 3.",
+      "clause": "local-reflections",
+      "conclusion": "The second conjunct restricts each local factor to a Hermitian involution while keeping the complete encoding conditions.",
+      "definitions": "IsHermitian is equality with the conjugate transpose. The local matrix square is the two-by-two identity.",
+      "dependencies": "The reflection predicate directly incorporates the product encoding predicate on its own witness.",
+      "hypotheses": "The first conjunct carries over the local unitarity, global commutation and complete orthonormal orbit requirements.",
+      "nonvacuity": "The one-qubit identity and Pauli X encoding has Hermitian involutions as both factors.",
+      "quantifiers": "Each member of the reflection witness is tested at every encoder label and every qubit site.",
+      "scope_and_credit": "Section II, Definition 3(ii), page 4 supplies this extra factor-level requirement and retains full-operator commutation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The statement compares existence for each state. It permits different label-to-factor tables and different encoded bases on the two sides.",
+      "clause": "state-class-equivalence",
+      "conclusion": "The forward direction obtains a reflection witness from product encodability. The reverse direction follows by retaining the product conditions of a reflection witness.",
+      "definitions": "The biconditional compares membership of the same state in the two encoding classes defined above.",
+      "dependencies": "The two witness types use the same finite label and site types, and reflection is defined by conjunction with the product predicate.",
+      "hypotheses": "Positive qubit count and normalization apply to both sides, and each witness must satisfy its own encoding predicate.",
+      "nonvacuity": "Both predicates hold for a normalized one-qubit computational-basis vector under the identity and Pauli X family.",
+      "quantifiers": "After the universal state quantifiers and normalization antecedent, the two sides each bind their own family existentially.",
+      "scope_and_credit": "Pauwels and Gühne posed the classification branch in Section VI and characterized reflections in Theorem 6. TrureTuring issue 20897 fixes the class-equality formulation, proved by the pinned result.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d6cd4aaf50bba24e5ba429ca7073fa3d8470dfb5fb0d3ae487aac469ab9ee980",
+  "repository": "lean4human/L4H-20261210-073410-553D-PauwelsGuhneCommutingEncodingReflectionClass",
+  "reviewer_operation": "site-review-mIK_k3V1bz1WPlsXA3Ti6ehTM_WKNY77HbUAgOzDn8U",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The README uses the complete product-unitary encoding of Section II, Definition 2 and Equation (2), together with the global commutation and local reflection requirements of Definition 3(ii). The middle branch of Section VI relaxes the local Hermitian restriction. The frozen Lean target records the Issue 20897 class-equality formulation for all positive qubit counts and normalized vectors, with two separately bound complete families. The paper owns the classification question and Theorem 6. The full biconditional is the statement of the pinned TrureTuring result.",
+  "source_digest": "7374989fe3979abc612935fe4d66caab67260c752196fa27b4409d254f681bbf",
+  "target_id": "proposition"
+}
