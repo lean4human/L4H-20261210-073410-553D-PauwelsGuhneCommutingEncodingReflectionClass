@@ -24,6 +24,30 @@
           "value": "这一等价判定了允许任意单量子比特酉因子是否会扩大可交换编码所能达到的状态类。等价成立时，论文以图态基给出的刻画适用于所有可被完整的可交换乘积编码达到的量子比特态。"
         }
       },
+      "review": {
+        "boundary_cases": "One qubit and identity factors are included. The complete orbit checks both diagonal and off-diagonal overlaps, and both existence clauses are about the same state.",
+        "correspondence": {
+          "conclusion": "For each state, existence of a complete commuting product encoding is equivalent to existence of a complete commuting-reflection encoding.",
+          "correspondence": "Computational-basis coordinates turn each tensor operator into a matrix of entrywise products and each orbit overlap into a conjugated finite sum. The Kronecker delta becomes an equality conditional.",
+          "definitions": "Section II, Definitions 2 and 3(ii), and Equation (2) supply the complete product-unitary orbit, pairwise global commutation and local Hermitian involutions.",
+          "hypotheses": "The domain is a normalized pure state of any positive number of qubits. There are exactly as many encoder labels as computational-basis words.",
+          "reviewer": "site-review-mIK_k3V1bz1WPlsXA3Ti6ehTM_WKNY77HbUAgOzDn8U",
+          "scope": "The frozen target is the class-equality formulation of the middle branch recorded in TrureTuring issue 20897. With Theorem 6 it yields the same graph-basis characterization for the enlarged encoder class.",
+          "source_statement": "Section VI, PDF page 14 left column asks how to characterize the states reached by commuting families when the local Hermitian restriction is removed."
+        },
+        "dependencies": "The frozen Target imports Mathlib for complex matrices, products and finite sums. The paper’s reflection characterization supplies context for the class comparison. The solution wrapper cites the fixed TrureTuring result.",
+        "domains": "Natural n with n at least one, complex amplitudes on Fin n → Fin 2, and complex two-by-two local matrices indexed by label and site.",
+        "evidence": {
+          "audit_sha256": "7722a066e694db674d0785d51eba333c4bcbb24bbd9f675f4139a4d8fb04aafd",
+          "owner_pull_request": 1,
+          "proposal_sha256": "d6cd4aaf50bba24e5ba429ca7073fa3d8470dfb5fb0d3ae487aac469ab9ee980"
+        },
+        "nonvacuity": "For one qubit, use the first computational-basis unit vector and the identity and Pauli X. These give a full commuting orthonormal orbit and witness both encodability predicates.",
+        "preparer": "site-publication-58df99426049f4feea4748ff71bd2b972cd11ed9",
+        "reviewer": "site-review-mIK_k3V1bz1WPlsXA3Ti6ehTM_WKNY77HbUAgOzDn8U",
+        "source_sha256": "7374989fe3979abc612935fe4d66caab67260c752196fa27b4409d254f681bbf",
+        "target_digest": "aced1d711cd8f0b49ea2ac79f9e8c346520258ded8751fb65489d6182b5dbc9b"
+      },
       "source": {
         "authors": [
           "Jef Pauwels",
@@ -35,7 +59,7 @@
         "revision": "58df99426049f4feea4748ff71bd2b972cd11ed9",
         "sha256": "7374989fe3979abc612935fe4d66caab67260c752196fa27b4409d254f681bbf"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "aced1d711cd8f0b49ea2ac79f9e8c346520258ded8751fb65489d6182b5dbc9b"
     }
   }
