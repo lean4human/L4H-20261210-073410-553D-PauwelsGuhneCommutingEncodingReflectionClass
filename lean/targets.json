@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-073410-553D-PauwelsGuhneCommutingEncodingReflectionClass",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $n\\ge 1$ be an integer, let $N=2^n$, and let $\\psi$ be a unit vector in $(\\mathbb C^2)^{\\otimes n}$. A commuting product encoding of $\\psi$ is a family of $N$ operators $U_a=\\bigotimes_{j=1}^n U_{a,j}$, with $U_{a,j}\\in\\mathrm{U}(2)$ for $1\\le a\\le N$ and $1\\le j\\le n$, such that for every $a,b$,\n$$\nU_aU_b=U_bU_a,\\qquad \\langle U_a\\psi,U_b\\psi\\rangle=\\delta_{ab}.\n$$\nA commuting-reflection encoding satisfies the same conditions and has $U_{a,j}^\\dagger=U_{a,j}$ and $U_{a,j}^2=I_2$ for every $a,j$.\n\nFor every $n$ and every $\\psi$ as above, does $\\psi$ admit a commuting product encoding if and only if it admits a commuting-reflection encoding?",
+          "title": "Pauwels–Gühne question on commuting product and reflection encodings of qubit states",
+          "value": "The equivalence determines whether arbitrary one-qubit unitary factors enlarge the commuting encoder state class. A positive answer extends the paper’s graph-state-basis characterization to all complete commuting product encodings of qubit states."
+        },
+        "zh": {
+          "statement": "设 $n\\ge 1$ 为整数，$N=2^n$，且 $\\psi$ 是 $(\\mathbb C^2)^{\\otimes n}$ 中的单位向量。$\\psi$ 的可交换乘积编码是由 $N$ 个算符 $U_a=\\bigotimes_{j=1}^n U_{a,j}$ 组成的一族算符，其中 $1\\le a\\le N$、$1\\le j\\le n$，且 $U_{a,j}\\in\\mathrm{U}(2)$。对任意 $a,b$，要求\n$$\nU_aU_b=U_bU_a,\\qquad \\langle U_a\\psi,U_b\\psi\\rangle=\\delta_{ab}.\n$$\n可交换反射编码满足上述条件，并对每个 $a,j$ 满足 $U_{a,j}^\\dagger=U_{a,j}$ 及 $U_{a,j}^2=I_2$。\n\n对上述每个 $n$ 和每个 $\\psi$，$\\psi$ 存在可交换乘积编码是否等价于它存在可交换反射编码？",
+          "title": "Pauwels–Gühne 关于量子比特态的可交换乘积编码与反射编码问题",
+          "value": "这一等价判定了允许任意单量子比特酉因子是否会扩大可交换编码所能达到的状态类。等价成立时，论文以图态基给出的刻画适用于所有可被完整的可交换乘积编码达到的量子比特态。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Jef Pauwels",
+          "Otfried Gühne"
+        ],
+        "locator": "arXiv:2608.21185v1, §VI, p. 14, left column, commuting families with the Hermitian restriction on local factors relaxed. See §II, Definitions 2–3, pp. 3–4.",
+        "path": "README.md",
+        "prior_credit": "Theorem 6 of Pauwels and Gühne characterizes states admitting commuting-reflection encodings. The cited fixed TrureTuring declaration proves that arbitrary commuting product encoders reach exactly that same class of qubit states.",
+        "revision": "58df99426049f4feea4748ff71bd2b972cd11ed9",
+        "sha256": "7374989fe3979abc612935fe4d66caab67260c752196fa27b4409d254f681bbf"
+      },
+      "state": "preparing",
+      "target_digest": "aced1d711cd8f0b49ea2ac79f9e8c346520258ded8751fb65489d6182b5dbc9b"
+    }
+  }
 }
